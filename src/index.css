@@ -1,0 +1,843 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* HEXAZ Brand Colors */
+    --hexaz-blue: 220 100% 46%;
+    --hexaz-purple: 255 60% 59%;
+    --hexaz-gainsboro: 0 0% 87%;
+    --arctic-lime: 73 100% 57%; /* #CFFF22 */
+
+    --background: 222 47% 5%;
+    --foreground: 0 0% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 220 100% 46%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 255 60% 59%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 20% 15%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 255 60% 59%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 220 100% 46%;
+
+    --radius: 1rem;
+
+    /* Glass Effect Variables */
+    --glass-bg: 220 47% 8% / 0.6;
+    --glass-border: 220 20% 30% / 0.3;
+    --glass-blur: 20px;
+
+    /* Gradient Variables */
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--secondary)) 100%
+    );
+    --gradient-glow: radial-gradient(
+      ellipse at center,
+      hsl(var(--primary) / 0.3) 0%,
+      transparent 70%
+    );
+    --gradient-mesh: linear-gradient(
+      45deg,
+      hsl(var(--primary) / 0.1) 0%,
+      transparent 50%,
+      hsl(var(--secondary) / 0.1) 100%
+    );
+    --gradient-arctic: radial-gradient(
+      ellipse at center,
+      hsl(var(--arctic-lime) / 0.25) 0%,
+      transparent 70%
+    );
+  }
+
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Montserrat", sans-serif;
+  }
+
+  /* Full screen sections */
+  .section-fullscreen {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  @media (min-width: 768px) {
+    .section-fullscreen {
+      min-height: 100vh;
+    }
+  }
+
+  /* Typewriter cursor */
+  .typewriter-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    background: hsl(var(--primary));
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  /* Scroll indicator animation */
+  .scroll-indicator {
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+  }
+
+/* Scroll Animation Classes */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-animate-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Staggered animation delays for children */
+.scroll-animate:nth-child(1) { transition-delay: 0ms; }
+.scroll-animate:nth-child(2) { transition-delay: 50ms; }
+.scroll-animate:nth-child(3) { transition-delay: 100ms; }
+.scroll-animate:nth-child(4) { transition-delay: 150ms; }
+.scroll-animate:nth-child(5) { transition-delay: 200ms; }
+.scroll-animate:nth-child(6) { transition-delay: 250ms; }
+.scroll-animate:nth-child(7) { transition-delay: 300ms; }
+.scroll-animate:nth-child(8) { transition-delay: 350ms; }
+
+/* Scale animation variant */
+.scroll-animate-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate-scale.scroll-animate-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Left/Right slide variants */
+.scroll-animate-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate-left.scroll-animate-visible,
+.scroll-animate-right.scroll-animate-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@layer components {
+  /* Glassmorphism */
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl;
+    box-shadow: 0 8px 32px hsl(var(--primary) / 0.1),
+      inset 0 1px 0 hsl(0 0% 100% / 0.05);
+  }
+
+  .glass-button {
+    @apply glass rounded-full px-8 py-4 font-semibold transition-all duration-300;
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.3);
+  }
+
+  .glass-button:hover {
+    transform: translateY(-2px);
+    animation: shadow-move 5s ease-in-out infinite alternate;
+  }
+
+  /* Mixed Glow Hover Effect (Blue + Arctic Lime) */
+  .hover-glow-mix {
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .hover-glow-mix:hover {
+    transform: translateY(-2px);
+    animation: shadow-move 5s ease-in-out infinite alternate;
+  }
+
+  /* Drop Shadow Mix for SVGs/Hexagons */
+  .hover-drop-glow-mix {
+    transition: filter 0.3s ease-in-out, transform 0.3s ease-in-out;
+  }
+  .hover-drop-glow-mix:hover {
+    transform: translateY(-4px);
+    animation: drop-shadow-move 5s ease-in-out infinite alternate;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animated Gradient Background */
+  .animated-gradient {
+    background: linear-gradient(
+      -45deg,
+      hsl(var(--background)),
+      hsl(220 47% 8%),
+      hsl(var(--primary) / 0.2),
+      hsl(var(--secondary) / 0.15)
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  /* Hexagon Pattern */
+  .hexagon-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='70' viewBox='0 0 60 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' fill='none' stroke='%230049ED' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: 0 0 60px hsl(var(--primary) / 0.4);
+  }
+
+  .glow-secondary {
+    box-shadow: 0 0 60px hsl(var(--secondary) / 0.4);
+  }
+
+  .glow-arctic-lime {
+    box-shadow: 0 0 60px hsl(var(--arctic-lime) / 0.5),
+      0 0 100px hsl(var(--arctic-lime) / 0.3);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px hsl(var(--primary) / 0.5);
+  }
+
+  .text-glow-arctic {
+    text-shadow: 0 0 40px hsl(var(--arctic-lime) / 0.6);
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    animation: shadow-move 5s ease-in-out infinite alternate;
+  }
+
+  /* Border Gradient */
+  .border-gradient {
+    position: relative;
+  }
+
+  .border-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-primary);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(5deg);
+    }
+  }
+
+  @keyframes floatReverse {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(20px) rotate(-5deg);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 0.4;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes pulse-glow-arctic {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+      filter: hue-rotate(0deg);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.08);
+      filter: hue-rotate(10deg);
+    }
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes rotate-in {
+    from {
+      opacity: 0;
+      transform: rotate(-10deg) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes hexagon-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.3;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes gradient-rotate {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-reverse {
+    animation: floatReverse 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 20s linear infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(var(--primary) / 0.1) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.8s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.6s ease-out forwards;
+  }
+
+  .animate-rotate-in {
+    animation: rotate-in 0.8s ease-out forwards;
+  }
+
+  .animate-hexagon-pulse {
+    animation: hexagon-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-gradient-rotate {
+    background-size: 200% 200%;
+    animation: gradient-rotate 8s ease infinite;
+  }
+
+  .delay-100 {
+    animation-delay: 0.1s;
+  }
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+  .delay-300 {
+    animation-delay: 0.3s;
+  }
+  .delay-400 {
+    animation-delay: 0.4s;
+  }
+  .delay-500 {
+    animation-delay: 0.5s;
+  }
+  .delay-600 {
+    animation-delay: 0.6s;
+  }
+  .delay-700 {
+    animation-delay: 0.7s;
+  }
+
+  /* Hexagon Container Styles */
+  .hexagon-container {
+    clip-path: polygon(50% 0%, 100% 20%, 100% 80%, 50% 100%, 0% 80%, 0% 20%);
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    aspect-ratio: 1 / 1.15;
+    min-height: 400px;
+    will-change: transform;
+  }
+
+  .hexagon-container:hover {
+    transform: translateY(var(--carousel-y, 0px)) scale(1.05);
+  }
+  
+  /* Carousel slide animation */
+  .hexagon-container[data-carousel-animated] {
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .hexagon-shape {
+    pointer-events: none;
+  }
+
+  .hexagon-content {
+    min-height: 380px;
+    padding: 2.5rem 1.5rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  /* Centering rotation animation */
+  .animate-spin-slow {
+    animation: spin-slow 20s linear infinite;
+    transform-origin: 50% 50%;
+    transform-box: fill-box;
+  }
+
+  @media (min-width: 768px) {
+    .hexagon-container:nth-child(3n + 2) {
+      margin-top: 2rem;
+    }
+  }
+
+  @keyframes gradient-x {
+    0%, 100% {
+      background-size: 200% 200%;
+      background-position: left center;
+    }
+    50% {
+      background-size: 200% 200%;
+      background-position: right center;
+    }
+  }
+
+  .text-gradient-moving {
+    background: linear-gradient(
+      to right,
+      hsl(var(--primary)),
+      hsl(var(--secondary)),
+      hsl(var(--arctic-lime)),
+      hsl(var(--primary))
+    );
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: gradient-x 8s linear infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translate(0, 0);
+    }
+    33% {
+      transform: translate(30px, -50px);
+    }
+    66% {
+      transform: translate(-20px, 20px);
+    }
+  }
+
+  @keyframes floatReverse {
+    0%, 100% {
+      transform: translate(0, 0);
+    }
+    33% {
+      transform: translate(-30px, 50px);
+    }
+    66% {
+      transform: translate(20px, -20px);
+    }
+  }
+
+  .animate-float-slow {
+    animation: float 15s ease-in-out infinite;
+  }
+
+  .animate-float-medium {
+    animation: float 10s ease-in-out infinite;
+  }
+
+  .animate-float-fast {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .animate-float-reverse-slow {
+    animation: floatReverse 15s ease-in-out infinite;
+  }
+
+  .animate-float-reverse-medium {
+    animation: floatReverse 10s ease-in-out infinite;
+  }
+
+  .animate-float-reverse-fast {
+    animation: floatReverse 7s ease-in-out infinite;
+  }
+
+  /* Smoother Moving Shadow Animation */
+  @keyframes shadow-move {
+    0% {
+      box-shadow: 0 0 25px hsl(var(--primary) / 0.4), 
+                  0 0 50px hsl(var(--arctic-lime) / 0.1);
+    }
+    50% {
+      box-shadow: 0 0 35px hsl(var(--primary) / 0.3), 
+                  0 0 70px hsl(var(--arctic-lime) / 0.5);
+    }
+    100% {
+      box-shadow: 0 0 25px hsl(var(--primary) / 0.2), 
+                  0 0 50px hsl(var(--arctic-lime) / 0.4);
+    }
+  }
+
+  @keyframes drop-shadow-move {
+    0% {
+      filter: drop-shadow(0 0 10px hsl(var(--primary) / 0.5)) 
+              drop-shadow(0 0 20px hsl(var(--arctic-lime) / 0.2));
+    }
+    50% {
+      filter: drop-shadow(0 0 15px hsl(var(--primary) / 0.4)) 
+              drop-shadow(0 0 30px hsl(var(--arctic-lime) / 0.5));
+    }
+    100% {
+      filter: drop-shadow(0 0 10px hsl(var(--primary) / 0.3)) 
+              drop-shadow(0 0 20px hsl(var(--arctic-lime) / 0.4));
+    }
+  }
+
+  /* Snake Border Glow (Rectangles) */
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes spin-border {
+    to {
+      --angle: 360deg;
+    }
+  }
+
+  .snake-border-glow {
+    position: relative;
+    /* Removed overflow:hidden to let glow spill out */
+  }
+
+  .snake-border-glow::before,
+  .snake-border-glow::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: conic-gradient(
+      from var(--angle), 
+      transparent 0%, 
+      transparent 40%, 
+      hsl(var(--primary)) 85%, 
+      hsl(var(--arctic-lime)) 95%, 
+      transparent 100%
+    );
+    border-radius: inherit;
+    animation: spin-border 3s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  
+  .snake-border-glow::before {
+    filter: blur(15px);
+    inset: -4px;
+  }
+
+  /* Use hover on the element itself to trigger pseudos */
+  .snake-border-glow:hover::before,
+  .snake-border-glow:hover::after {
+    opacity: 1;
+  }
+
+  /* Snake SVG Animation (Hexagons) */
+  .snake-svg-anim {
+    stroke-dasharray: 0 1000;
+    stroke-dashoffset: 0;
+    transition: all 0.3s ease-out;
+    stroke-linecap: round;
+  }
+  
+  .group:hover .snake-svg-anim {
+    stroke-dasharray: 250 800; /* Snake Length and Gap */
+    animation: stroke-snake 3s linear infinite;
+    stroke-opacity: 1;
+    filter: drop-shadow(0 0 8px hsl(var(--arctic-lime))) drop-shadow(0 0 15px hsl(var(--primary)));
+  }
+
+  @keyframes stroke-snake {
+    to {
+      stroke-dashoffset: -1050; /* Needs to match approximate perimeter */
+    }
+  }
+
+
+  /* Hexagon Carousel Indicators */
+  .hexagon-indicator {
+    position: relative;
+    width: 24px;
+    height: 28px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .hexagon-indicator:hover {
+    transform: scale(1.15);
+  }
+
+  .hexagon-indicator svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .hexagon-indicator-bg {
+    fill: hsl(var(--primary) / 0.1);
+    stroke: hsl(var(--primary) / 0.25);
+    stroke-width: 1.5;
+    transition: all 0.3s ease;
+  }
+
+  .hexagon-indicator:hover .hexagon-indicator-bg {
+    fill: hsl(var(--primary) / 0.2);
+    stroke: hsl(var(--primary) / 0.4);
+  }
+
+  .hexagon-indicator-fill {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.3s ease;
+  }
+
+  /* Filled state - hexagons that completed their fill */
+  .hexagon-indicator.filled .hexagon-indicator-fill {
+    clip-path: inset(0 0% 0 0);
+  }
+
+  .hexagon-indicator.filled .hexagon-indicator-bg {
+    stroke: hsl(var(--primary));
+    stroke-width: 2;
+  }
+
+  /* Active state - currently filling */
+  .hexagon-indicator.active .hexagon-indicator-fill {
+    animation: hexagon-fill-horizontal 4s linear forwards;
+  }
+
+  .hexagon-indicator.active .hexagon-indicator-bg {
+    stroke: hsl(var(--primary));
+    stroke-width: 2;
+  }
+
+  @keyframes hexagon-fill-horizontal {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    100% {
+      clip-path: inset(0 0% 0 0);
+    }
+  }
+
+  /* Glow effect for active and filled indicators */
+  .hexagon-indicator.active,
+  .hexagon-indicator.filled {
+    filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.4)) 
+            drop-shadow(0 0 12px hsl(var(--arctic-lime) / 0.2));
+  }
+}
